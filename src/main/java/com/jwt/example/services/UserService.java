@@ -1,24 +1,31 @@
 package com.jwt.example.services;
 
-import com.jwt.example.models.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import com.jwt.example.entities.User;
+import com.jwt.example.repositories.UserRepo;
+
 import java.util.List;
 import java.util.UUID;
 
 @Service
 public class UserService {
-    private List<User> store = new ArrayList<>();
 
-    public UserService() {
-        store.add(new User(UUID.randomUUID().toString(),"Shruti Mahale","mahaleshruti@gmail.com"));
-        store.add(new User(UUID.randomUUID().toString(),"Tanush Mahale","mahaletanush@gmail.com"));
-        store.add(new User(UUID.randomUUID().toString(),"Deepali Mahale","mahaledeepali@gmail.com"));
-        store.add(new User(UUID.randomUUID().toString(),"Nilesh Mahale","mahalenilesh@gmail.com"));
-    }
+    @Autowired
+    private UserRepo userRepo;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public List<User> getUsers() {
-        return this.store;
+        return userRepo.findAll();
+    }
+
+    public User creatUser(User user){
+        user.setUserId(UUID.randomUUID().toString());
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userRepo.save(user);
     }
 }

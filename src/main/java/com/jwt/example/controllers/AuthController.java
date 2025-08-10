@@ -1,4 +1,4 @@
-package com.jwt.example.config;
+package com.jwt.example.controllers;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,9 +16,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jwt.example.entities.User;
 import com.jwt.example.models.JwtRequest;
 import com.jwt.example.models.JwtResponse;
 import com.jwt.example.security.JWTHelper;
+import com.jwt.example.services.UserService;
 
 @RestController
 @RequestMapping("/auth")
@@ -32,6 +34,9 @@ public class AuthController {
 
     @Autowired
     private JWTHelper jwtHelper;
+
+    @Autowired
+    private UserService userService;
 
     private Logger logger = LoggerFactory.getLogger(AuthController.class);
 
@@ -62,5 +67,10 @@ public class AuthController {
     @ExceptionHandler(BadCredentialsException.class)
     public String exceptionHandler(){
         return "Credentials Invalid";
+    }
+
+    @PostMapping("/create-user")
+    public User creatUser(@RequestBody User user){
+        return userService.creatUser(user);
     }
 }
